@@ -7,7 +7,10 @@ and state machine. The machine-language helper owns only disk I/O operations.
 
 ## I/O model
 
-- Source image: logical file 1, device 8, secondary address 1, sequential read.
+- Source image: logical file 1, device 8, secondary address 2, sequential read.
+  The logical file number stays `1`; secondary address `2` is used because disk
+  secondary addresses `0` and `1` are special LOAD/SAVE channels rather than
+  normal sequential data channels.
 - Target buffer channel: logical file 2, device 9, secondary address 2, file
   name `#`.
 - Target command channel: logical file 16, device 9, secondary address 15.
@@ -89,3 +92,9 @@ After the ML helper is resident, exit the monitor and enter or load
 `d71_writer_basic7.bas`. The BASIC program prompts for the D71 image filename,
 fills the ML API bytes at `$1312-$1333`, opens the channels, reads each track,
 and calls the one-sector burst writer in interleave order.
+
+If state 2 appears to hang, the source drive is not delivering bytes to the ML
+`CHRIN` loop. Check the filename without a forced file type suffix first. A raw
+D71 file on SD2IEC or another mass-storage device may not be a SEQ file, so
+`IMAGE.D71` is safer than `IMAGE.D71,S,R` unless the directory explicitly shows
+the file as SEQ.

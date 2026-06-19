@@ -8,6 +8,10 @@ The code lives at $1300-$1553 in bank 0.  The BASIC controller uses BANK 15
 when calling it so KERNAL and I/O are visible.  The full-track buffer is
 $2B00-$3FFF in bank 0, exactly 5376 bytes.
 
+The source file is logical file 1 on device 8, secondary address 2.  The target
+buffer is logical file 2 on device 9, secondary address 2.  The target command
+channel is logical file 16 on device 9, secondary address 15.
+
 API bytes used by BASIC:
 
 $130C result code: 0 success, 1 open, 2 read, 3 command, 4 no burst, 5 write
@@ -36,7 +40,7 @@ A 01350 LDY #$13
 A 01352 JSR $FFBD
 A 01355 LDA #$01
 A 01357 LDX #$08
-A 01359 LDY #$01
+A 01359 LDY #$02
 A 0135B JSR $FFBA
 A 0135E JSR $FFC0
 A 01361 BCC $1366
